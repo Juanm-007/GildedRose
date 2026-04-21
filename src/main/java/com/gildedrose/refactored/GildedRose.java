@@ -9,36 +9,38 @@ class GildedRose {
 
   public void updateQuality() {
       for (Item item : items) {
-          if (!isSulfuras(item)) {
-              if (notAgedBrieOrBackstageOrSulfuras(item)) {
-                  decreaseQualityIfMoreThanZero(item);
-              } else {
+          switch (item.name){
+              case "Sulfuras, Hand of Ragnaros":
+                  break;
+
+              case "Backstage passes to a TAFKAL80ETC concert":
                   updateQualityIfLessThanFifty(item);
-                  if (isBackstagePass(item)) {
-                      updateBackstageQuality(item);
+                  updateBackstageQuality(item);
+                  item.sellIn--;
+
+                  if (item.sellIn < 0) {
+                      item.quality = 0;
                   }
-              }
-              item.sellIn--;
-              updateQualityIfSellInLessThanZero(item);
+                  break;
+
+              case "Aged Brie":
+                  updateQualityIfLessThanFifty(item);
+                  item.sellIn--;
+                  if (item.sellIn < 0) {
+                      updateQualityIfLessThanFifty(item);
+                  }
+                  break;
+
+              default:
+                  decreaseQualityIfMoreThanZero(item);
+                  item.sellIn--;
+                  if (item.sellIn < 0) {
+                      decreaseQualityIfMoreThanZero(item);
+                  }
           }
       }
   }
 
-    private static void updateQualityIfSellInLessThanZero(Item item) {
-        if (item.sellIn < 0) {
-            if (notAgedBrieOrBackstageOrSulfuras(item)) {
-                decreaseQualityIfMoreThanZero(item);
-            } else if (isBackstagePass(item)) {
-                item.quality = 0;
-            } else {
-                updateQualityIfLessThanFifty(item);
-            }
-        }
-    }
-
-    private static boolean notAgedBrieOrBackstageOrSulfuras(Item item) {
-        return !isAgedBrie(item) && !isBackstagePass(item) && !isSulfuras(item);
-    }
 
     private static void decreaseQualityIfMoreThanZero(Item item) {
         if (item.quality > 0) {
@@ -59,17 +61,5 @@ class GildedRose {
         if (item.sellIn < 6 && item.quality < 50) {
           item.quality = item.quality + 1;
         }
-    }
-
-    private static boolean isSulfuras(Item item) {
-        return item.name.equals("Sulfuras, Hand of Ragnaros");
-    }
-
-    private static boolean isBackstagePass(Item item) {
-        return item.name.equals("Backstage passes to a TAFKAL80ETC concert");
-    }
-
-    private static boolean isAgedBrie(Item item) {
-        return item.name.equals("Aged Brie");
     }
 }
