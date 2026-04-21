@@ -23,14 +23,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 0;
       int sellIn = 2;
-      Item item = new Item(AGED_BRIE, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new AgedBrie(AGED_BRIE, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(quality + 1, newQuality);
     }
 
@@ -40,14 +40,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 10;
       int sellIn = 0;
-      Item item = new Item(AGED_BRIE, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new AgedBrie(AGED_BRIE, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(quality + 2, newQuality);
     }
 
@@ -57,14 +57,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 50;
       int sellIn = 0;
-      Item item = new Item(AGED_BRIE, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new AgedBrie(AGED_BRIE, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(quality, newQuality);
     }
 
@@ -74,14 +74,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 50;
       int sellIn = 2;
-      Item item = new Item(AGED_BRIE, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new  AgedBrie(AGED_BRIE, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(quality, newQuality);
     }
 
@@ -91,14 +91,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 50;
       int sellIn = 2;
-      Item item = new Item("Aged Brie", sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new  AgedBrie("Aged Brie", sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newSellIn = item.sellIn;
+      int newSellIn =  TypedItem.sellIn;
       assertEquals(sellIn - 1, newSellIn);
     }
 
@@ -108,14 +108,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 50;
       int sellIn = 0;
-      Item item = new Item("Aged Brie", sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new AgedBrie("Aged Brie", sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newSellIn = item.sellIn;
+      int newSellIn =  TypedItem.sellIn;
       assertEquals(sellIn - 1, newSellIn);
     }
   }
@@ -131,14 +131,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 20;
       int sellIn = 11;
-      Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new Backstage(BACKSTAGE_PASS, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(quality + 1, newQuality);
     }
 
@@ -148,14 +148,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 20;
       int sellIn = 10;
-      Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new  Backstage(BACKSTAGE_PASS, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(quality + 2, newQuality);
     }
 
@@ -165,14 +165,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 20;
       int sellIn = 8;
-      Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new  Backstage(BACKSTAGE_PASS, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(quality + 2, newQuality);
     }
 
@@ -182,14 +182,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 20;
       int sellIn = 5;
-      Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new  Backstage(BACKSTAGE_PASS, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(quality + 3, newQuality);
     }
 
@@ -199,14 +199,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 20;
       int sellIn = 1;
-      Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new  Backstage(BACKSTAGE_PASS, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(quality + 3, newQuality);
     }
 
@@ -216,14 +216,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 20;
       int sellIn = 0;
-      Item item = new Item(BACKSTAGE_PASS, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new  Backstage(BACKSTAGE_PASS, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(0, newQuality);
     }
   }
@@ -239,14 +239,14 @@ class GildedRoseTest {
       // Arrange
       int quality = 80;
       int sellIn = 4;
-      Item item = new Item(SULFURAS, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new  Sulfuras(SULFURAS, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newQuality = item.quality;
+      int newQuality =  TypedItem.quality;
       assertEquals(quality, newQuality);
     }
 
@@ -256,21 +256,22 @@ class GildedRoseTest {
       // Arrange
       int quality = 80;
       int sellIn = 4;
-      Item item = new Item(SULFURAS, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+       TypedItem  TypedItem = new  Sulfuras(SULFURAS, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new  TypedItem[] { TypedItem});
 
       // Act
       gildedRose.updateQuality();
 
       // Assert
-      int newSellIn = item.sellIn;
+      int newSellIn =  TypedItem.sellIn;
       assertEquals(sellIn, newSellIn);
     }
   }
 
   @Nested
-  @DisplayName("When update a regular item")
-  class TestCasesForRegularItems {
+  @DisplayName("When updating a regular TypedItem")
+  class TestCasesForRegularTypedItems {
+
     public static final String REGULAR_ITEM = "An Item";
 
     @DisplayName("Decreases its quality by one if sellIn is greater than zero")
@@ -279,8 +280,8 @@ class GildedRoseTest {
       // Arrange
       int quality = 10;
       int sellIn = 2;
-      Item item = new Item(REGULAR_ITEM, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+      TypedItem item = new Regular(REGULAR_ITEM, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new TypedItem[] { item });
 
       // Act
       gildedRose.updateQuality();
@@ -296,8 +297,8 @@ class GildedRoseTest {
       // Arrange
       int quality = 10;
       int sellIn = 0;
-      Item item = new Item(REGULAR_ITEM, sellIn, quality);
-      GildedRose gildedRose = new GildedRose(new Item[] {item});
+      TypedItem item = new Regular(REGULAR_ITEM, sellIn, quality);
+      GildedRose gildedRose = new GildedRose(new TypedItem[] { item });
 
       // Act
       gildedRose.updateQuality();
